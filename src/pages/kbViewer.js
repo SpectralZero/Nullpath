@@ -7,6 +7,7 @@
 import { setPageContent, setRightPanel } from '../app.js';
 import { renderMarkdown } from '../lib/markdown/index.js';
 import { escapeHtml } from '../lib/markdown/util.js';
+import { withBase, BASE } from '../basePath.js';
 
 const KB_SOURCES = [
   {
@@ -266,13 +267,14 @@ export async function renderKBArticle(params) {
   `);
 
   try {
-    const resp = await fetch(filePath);
+    const resp = await fetch(withBase(filePath));
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const md = await resp.text();
     const baseDir = filePath.slice(0, filePath.lastIndexOf('/') + 1);
     const { html, headings } = renderMarkdown(md, {
       flavor: 'kb',
       baseDir,
+      base: BASE,
       resolveHref: kbHref(source, baseDir),
       name: pathParts.split('/').pop(),
     });

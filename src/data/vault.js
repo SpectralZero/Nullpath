@@ -3,13 +3,15 @@
 // Fetches and caches the vault manifest (tree, notes, tags).
 // ============================================================
 
+import { withBase } from '../basePath.js';
+
 let manifest = null;
 let manifestPromise = null;
 
 export function getVaultManifest(force = false) {
   if (manifest && !force) return Promise.resolve(manifest);
   if (manifestPromise && !force) return manifestPromise;
-  manifestPromise = fetch('/vault/.vault-manifest.json')
+  manifestPromise = fetch(withBase('/vault/.vault-manifest.json'))
     .then(resp => {
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       return resp.json();

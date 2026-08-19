@@ -3,6 +3,7 @@
 // ============================================================
 
 import { navigate } from './router.js';
+import { withBase } from './basePath.js';
 import { search, getSearchSuggestions } from './search/searchEngine.js';
 import { openSettingsModal } from './themeEngine.js';
 import { categoryNavigation } from './data/index.js';
@@ -34,7 +35,7 @@ export function renderShell() {
     </div>
     <header class="np-header" id="np-header">
       <a class="np-header__brand" href="/" data-link>
-        <img src="/favicon.svg" alt="NullPath" class="np-header__logo" />
+        <img src="${withBase('/favicon.svg')}" alt="NullPath" class="np-header__logo" />
         <div>
           <div class="np-header__title">NullPath</div>
           <div class="np-header__subtitle">Operator Knowledge Platform</div>

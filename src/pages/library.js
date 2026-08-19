@@ -8,6 +8,7 @@ import { navigate } from '../router.js';
 import { LIBRARY_CATEGORIES, categoryCounts, categoryTrees, searchIndex } from '../data/library-index.js';
 import { renderMarkdown } from '../lib/markdown/index.js';
 import { getVaultManifest } from '../data/vault.js';
+import { withBase, BASE } from '../basePath.js';
 
 // ── SVG Icon Library (professional, no emoji) ─────────────
 const ICONS = {
@@ -269,13 +270,13 @@ export async function renderLibraryArticle(params) {
   `);
 
   try {
-    const resp = await fetch(servePath);
+    const resp = await fetch(withBase(servePath));
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const md = await resp.text();
 
     const baseDir = servePath.slice(0, servePath.lastIndexOf('/') + 1);
     const flavor = servePath.includes('/hacktricks-source/') ? 'kb' : 'library';
-    const { html, headings } = renderMarkdown(md, { flavor, baseDir, name: title });
+    const { html, headings } = renderMarkdown(md, { flavor, baseDir, base: BASE, name: title });
 
     setPageContent(`
       <div class="lib-article">
@@ -330,13 +331,13 @@ export async function renderMyNote(params) {
   `);
 
   try {
-    const resp = await fetch(`/vault/${notePath}`);
+    const resp = await fetch(withBase(`/vault/${notePath}`));
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const md = await resp.text();
     const manifest = await getVaultManifest();
     const note = (manifest && manifest.notes.find(n => n.path === notePath))
       || { dir: notePath.split('/').slice(0, -1).join('/') };
-    const { html, headings, meta } = renderMarkdown(md, { flavor: 'vault', note, manifest: manifest || {} });
+    const { html, headings, meta } = renderMarkdown(md, { flavor: 'vault', note, manifest: manifest || {}, base: BASE });
     const title = (note && note.title) || (meta && meta.title) || notePath.split('/').pop().replace(/\.md$/, '');
 
     setPageContent(`

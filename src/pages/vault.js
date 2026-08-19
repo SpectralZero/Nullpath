@@ -11,6 +11,7 @@ import {
 } from '../data/vault.js';
 import { renderVaultMarkdown } from '../vault/markdown.js';
 import { slugify } from '../vault/markdown.js';
+import { withBase } from '../basePath.js';
 
 function folderIcon(name) {
   const n = name.toLowerCase();
@@ -428,7 +429,7 @@ export async function renderVaultNote(params) {
 
   let md;
   try {
-    const resp = await fetch(`/vault/${path}`);
+    const resp = await fetch(withBase(`/vault/${path}`));
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     md = await resp.text();
   } catch (err) {

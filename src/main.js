@@ -18,6 +18,7 @@ import { initializeData } from './data/index.js';
 import { initializeSearch } from './search/searchEngine.js';
 import { renderShell, updateActiveSidebar } from './app.js';
 import { registerRoute, resolve, onNavigate } from './router.js';
+import { stripBase } from './basePath.js';
 
 // Page renderers
 import { renderHome } from './pages/home.js';
@@ -106,8 +107,8 @@ onNavigate((path) => {
 });
 
 // Initial resolution
-resolve(window.location.pathname);
-updateActiveSidebar(window.location.pathname);
+resolve(stripBase(window.location.pathname));
+updateActiveSidebar(stripBase(window.location.pathname));
 
 // Index vault notes into the global search + command palette once loaded
 getVaultManifest().then(manifest => {

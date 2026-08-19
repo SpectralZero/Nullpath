@@ -86,7 +86,7 @@ marked.use({ tokenizer: { code() { return undefined; } } });
  * @returns {{ html: string, headings: Array, meta: object }}
  */
 export function renderMarkdown(raw, options = {}) {
-  const { flavor = 'plain', note = {}, manifest = {}, baseDir = '', resolveHref = null } = options;
+  const { flavor = 'plain', note = {}, manifest = {}, baseDir = '', resolveHref = null, base = '' } = options;
 
   const normalized = String(raw == null ? '' : raw).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   const split = splitFrontmatter(normalized);
@@ -94,7 +94,7 @@ export function renderMarkdown(raw, options = {}) {
   // GTFOBins & other data-only YAML documents render structurally.
   if (isDataOnly(split) && split.data && (split.data.functions || split.data.alias)) {
     const html = renderGtfobins(split.data, { name: note.title || options.name || '' });
-    return { html: postProcessHtml(html, { baseDir, resolveHref }), headings: [], meta: split.data };
+    return { html: postProcessHtml(html, { baseDir, resolveHref, base }), headings: [], meta: split.data };
   }
 
   let body = split.body;
@@ -117,7 +117,7 @@ export function renderMarkdown(raw, options = {}) {
   }
   const headings = ctx.headings.slice();
 
-  const html = postProcessHtml(rendered, { baseDir, resolveHref });
+  const html = postProcessHtml(rendered, { baseDir, resolveHref, base });
 
   // Mermaid diagrams initialise after the DOM updates.
   if (/data-mermaid-render/.test(html) && typeof requestAnimationFrame === 'function') {

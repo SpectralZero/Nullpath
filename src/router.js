@@ -2,6 +2,8 @@
 // NullPath Router — Client-Side History API Router
 // ============================================================
 
+import { withBase, stripBase } from './basePath.js';
+
 const routes = {};
 let currentRoute = null;
 let onNavigateCallback = null;
@@ -11,14 +13,16 @@ export function registerRoute(path, handler) {
 }
 
 export function navigate(path, pushState = true) {
+  // Accept both base-relative ("/vault") and already-based URLs.
+  const relative = stripBase(path);
   if (pushState) {
-    window.history.pushState({ path }, '', path);
+    window.history.pushState({ path: relative }, '', withBase(relative));
   }
-  resolve(path);
+  resolve(relative);
 }
 
 export function resolve(path) {
-  path = path || window.location.pathname;
+  path = stripBase(path || window.location.pathname);
 
   // Separate a trailing hash (e.g. /vault/note/x#heading) so it never
   // interferes with route matching, then scroll to the target element.
@@ -108,7 +112,7 @@ export function getCurrentRoute() {
 
 // Initialize popstate listener
 window.addEventListener('popstate', (e) => {
-  resolve(window.location.pathname);
+  resolve(stripBase(window.location.pathname));
 });
 
 // Intercept link clicks

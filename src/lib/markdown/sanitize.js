@@ -37,11 +37,14 @@ function sanitize(html) {
     .replace(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi, '$1=$2#$2');
 }
 
-function resolveLinksAndImages(html, { baseDir = '', resolveHref = null } = {}) {
+function resolveLinksAndImages(html, { baseDir = '', resolveHref = null, base = '' } = {}) {
   // Images
   html = html.replace(/<img\b([^>]*?)\ssrc=("|')(.*?)\2([^>]*?)>/gi, (m, pre, q, src, post) => {
     let next = src;
     if (isRelative(src)) next = baseDir ? resolveRelative(baseDir, src) : src;
+    // Prefix absolute in-app paths ("/vault/x.png") with the deploy base so
+    // they resolve under a GitHub Pages project sub-path.
+    if (base && next.startsWith('/') && !next.startsWith(base + '/')) next = base + next;
     const attrs = `${pre} src=${q}${next}${q}${post}`;
     const withLazy = /\bloading=/.test(attrs) ? attrs : `${attrs} loading="lazy"`;
     const withClass = /\bclass=/.test(withLazy) ? withLazy : `${withLazy} class="np-doc__img"`;
