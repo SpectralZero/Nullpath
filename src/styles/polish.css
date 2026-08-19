@@ -1,0 +1,334 @@
+/* ============================================================
+   NullPath — Premium Polish Layer
+   Ties the ambient "deep ocean" into the whole UI: glassy
+   translucent surfaces, crisp hairline highlights, and calm
+   depth-aware hover glows. Loaded last so it refines the base.
+   ============================================================ */
+
+:root {
+  --glass-surface:      hsla(222, 38%, 13%, 0.62);
+  --glass-surface-2:    hsla(222, 40%, 16%, 0.7);
+  --glass-hi:           inset 0 1px 0 hsla(210, 60%, 90%, 0.06);
+  --glass-blur:         blur(14px) saturate(1.15);
+}
+
+/* ── Glassy surfaces — let the ocean glow through ───────── */
+.np-card,
+.np-tool-card,
+.np-usage-card,
+.np-recipe-card,
+.np-mistake-card,
+.np-concept-group,
+.np-mastery-card,
+.np-category-card,
+.np-install-method,
+.np-rev__card,
+.np-rev__controls {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-hi);
+  border-color: hsla(210, 30%, 60%, 0.12);
+}
+
+.np-card:hover,
+.np-tool-card:hover,
+.np-rev__card:hover {
+  background: var(--glass-surface-2);
+  border-color: hsla(185, 80%, 60%, 0.35);
+  box-shadow: var(--glass-hi), 0 14px 40px hsla(222, 60%, 3%, 0.5),
+              0 0 24px hsla(185, 80%, 55%, 0.08);
+}
+
+/* Right panel + sidebar: frosted glass instead of flat fill. */
+.np-sidebar,
+.np-right-panel {
+  background: hsla(222, 42%, 8%, 0.72);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+}
+
+/* Header + target bar: deepen the frost. */
+.np-header { background: hsla(222, 44%, 8%, 0.7); }
+
+/* ── Sidebar active state — accent rail ─────────────────── */
+.np-sidebar__item {
+  position: relative;
+  border-radius: var(--radius-sm);
+}
+.np-sidebar__item.active {
+  background: linear-gradient(90deg, hsla(185, 80%, 55%, 0.14), transparent 80%);
+}
+.np-sidebar__item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 15%; bottom: 15%;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(180deg, var(--accent-cyan), var(--accent-violet));
+  box-shadow: 0 0 10px hsla(185, 80%, 55%, 0.6);
+}
+
+/* ── Section titles — gradient accent underline ─────────── */
+.np-section__title {
+  border-bottom: none;
+  position: relative;
+  padding-bottom: var(--space-3);
+}
+.np-section__title::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, hsla(185, 80%, 55%, 0.5), hsla(215, 20%, 30%, 0.15) 40%, transparent 70%);
+}
+
+/* ── Code blocks — deeper, tactile ──────────────────────── */
+.np-code-block {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid hsla(210, 30%, 55%, 0.14);
+  box-shadow: inset 0 0 0 1px hsla(222, 50%, 3%, 0.4), 0 2px 10px hsla(222, 60%, 3%, 0.3);
+}
+.np-code-block__header {
+  background: linear-gradient(180deg, hsla(222, 40%, 15%, 0.9), hsla(222, 42%, 12%, 0.9));
+  border-bottom: 1px solid hsla(210, 30%, 55%, 0.12);
+}
+.np-code-block pre {
+  background: hsla(222, 48%, 6%, 0.82);
+  border: none;
+  border-radius: 0;
+}
+.np-code-block__copy {
+  transition: all var(--transition-fast);
+}
+.np-code-block__copy:hover {
+  color: var(--accent-cyan);
+  background: hsla(185, 80%, 55%, 0.12);
+}
+
+/* ── Hero — luminous, depth-lit title ───────────────────── */
+.np-hero__title {
+  text-shadow: 0 0 40px hsla(185, 80%, 55%, 0.25);
+}
+
+/* ── Category cards — stronger glow bloom on hover ──────── */
+.np-category-card { transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base); }
+.np-category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glass-hi), 0 18px 50px hsla(222, 60%, 3%, 0.55);
+}
+
+/* ── Badges & pills — subtle inner light ────────────────── */
+.np-badge { box-shadow: var(--glass-hi); }
+
+/* ── Focus visibility for keyboard users ────────────────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.np-sidebar__item:focus-visible {
+  outline: 2px solid hsla(185, 80%, 60%, 0.6);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Smooth momentum for the scroll panes. */
+.np-sidebar, .np-right-panel, .np-content { scroll-behavior: smooth; }
+
+/* ── Donation Banner ────────────────────────────────────── */
+.np-donation-banner {
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, hsla(38, 92%, 55%, 0.08), hsla(28, 95%, 50%, 0.06));
+  border: 1px solid hsla(38, 92%, 55%, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.np-donation-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, hsla(38, 92%, 55%, 0.03), transparent);
+  pointer-events: none;
+}
+
+.np-donation-banner__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.np-donation-banner__text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 200px;
+}
+
+.np-donation-banner__icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.np-donation-banner__text strong {
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.np-donation-banner__desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.np-donation-banner__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  background: linear-gradient(135deg, hsl(38, 92%, 55%), hsl(28, 95%, 50%));
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 15px hsla(38, 92%, 55%, 0.3);
+  flex-shrink: 0;
+}
+
+.np-donation-banner__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px hsla(38, 92%, 55%, 0.5);
+  text-decoration: none;
+  color: #fff;
+}
+
+/* ── Vault Hero Card ────────────────────────────────────── */
+.np-vault-hero-card {
+  display: block;
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.np-vault-hero-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow-cyan);
+  text-decoration: none;
+}
+
+.np-vault-hero-card__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    hsla(185, 80%, 55%, 0.06),
+    hsla(265, 70%, 65%, 0.04),
+    hsla(160, 70%, 50%, 0.03)
+  );
+  pointer-events: none;
+}
+
+.np-vault-hero-card__content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  position: relative;
+}
+
+.np-vault-hero-card__icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+
+.np-vault-hero-card__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.np-vault-hero-card__desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.np-vault-hero-card__arrow {
+  margin-left: auto;
+  font-size: var(--text-xl);
+  color: var(--text-muted);
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.np-vault-hero-card:hover .np-vault-hero-card__arrow {
+  color: var(--accent-cyan);
+  transform: translateX(4px);
+}
+
+/* ── Stat Card polish ───────────────────────────────────── */
+.np-stat-card {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid hsla(210, 30%, 60%, 0.1);
+  transition: all var(--transition-base);
+}
+
+.np-stat-card:hover {
+  border-color: hsla(185, 80%, 55%, 0.2);
+  box-shadow: 0 0 20px hsla(185, 80%, 55%, 0.08);
+}
+
+/* ── Enhanced responsive overrides ──────────────────────── */
+@media (max-width: 640px) {
+  .np-hero__title {
+    font-size: var(--text-2xl) !important;
+  }
+  .np-grid--3 {
+    grid-template-columns: 1fr !important;
+  }
+  .np-donation-banner__content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .np-donation-banner__text {
+    flex-direction: column;
+  }
+  .np-vault-hero-card__content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .np-vault-hero-card__arrow {
+    display: none;
+  }
+  .np-bmc-float {
+    bottom: 16px;
+    right: 16px;
+    padding: 8px 14px;
+    font-size: var(--text-xs);
+  }
+}
+
+@media (max-width: 900px) {
+  .np-grid--4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+

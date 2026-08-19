@@ -1,0 +1,424 @@
+/* ============================================================
+   NullPath — Settings Modal & Theme Switcher
+   ============================================================ */
+
+/* ── Modal Overlay ──────────────────────────────────────── */
+.np-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: hsla(0, 0%, 0%, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 200ms ease-out;
+}
+
+.np-modal-overlay.closing {
+  animation: fadeOut 200ms ease-out forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+.np-modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  width: 90%;
+  max-width: 540px;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: scaleIn 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.np-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.np-modal__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.np-modal__close {
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.np-modal__close:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border-color: var(--border-default);
+}
+
+.np-modal__body {
+  padding: var(--space-5) var(--space-6);
+}
+
+/* ── Settings Sections ──────────────────────────────────── */
+.np-settings-section {
+  margin-bottom: var(--space-6);
+}
+
+.np-settings-section:last-child {
+  margin-bottom: 0;
+}
+
+.np-settings-section__title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ── Theme Picker ───────────────────────────────────────── */
+.np-settings-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+
+.np-settings-theme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  font-family: var(--font-ui);
+}
+
+.np-settings-theme:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-quaternary);
+  transform: translateY(-2px);
+}
+
+.np-settings-theme.is-active {
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+  box-shadow: 0 0 20px hsla(185, 80%, 55%, 0.15);
+}
+
+.np-settings-theme__icon {
+  font-size: 1.5rem;
+}
+
+.np-settings-theme__name {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.np-settings-theme__check {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  color: var(--accent-cyan);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* ── Settings Rows ──────────────────────────────────────── */
+.np-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.np-settings-row:last-child {
+  border-bottom: none;
+}
+
+.np-settings-row label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ── Toggle Group ───────────────────────────────────────── */
+.np-settings-toggle-group {
+  display: flex;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.np-settings-toggle {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  background: var(--bg-tertiary);
+  border: none;
+  border-right: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-ui);
+}
+
+.np-settings-toggle:last-child {
+  border-right: none;
+}
+
+.np-settings-toggle:hover {
+  color: var(--text-primary);
+  background: var(--bg-quaternary);
+}
+
+.np-settings-toggle.is-active {
+  background: var(--accent-cyan-dim);
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+/* ── Switch Toggle ──────────────────────────────────────── */
+.np-settings-switch {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.np-settings-switch__track {
+  display: block;
+  width: 40px;
+  height: 22px;
+  background: var(--bg-quaternary);
+  border-radius: 11px;
+  position: relative;
+  transition: background var(--transition-fast);
+  border: 1px solid var(--border-subtle);
+}
+
+.np-settings-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+}
+
+.np-settings-switch.is-on .np-settings-switch__track {
+  background: var(--accent-cyan-dim);
+  border-color: var(--accent-cyan);
+}
+
+.np-settings-switch.is-on .np-settings-switch__thumb {
+  left: 20px;
+  background: var(--accent-cyan);
+}
+
+/* ── Theme-specific ambient overrides ───────────────────── */
+.theme-arctic-light .np-ambient { display: none; }
+.theme-arctic-light body {
+  background: var(--bg-deep) !important;
+}
+
+.theme-crimson-operator .np-ambient__blob--1 {
+  background: radial-gradient(circle, hsla(350, 85%, 55%, 0.18), transparent 70%) !important;
+}
+.theme-crimson-operator .np-ambient__blob--2 {
+  background: radial-gradient(circle, hsla(28, 90%, 55%, 0.14), transparent 70%) !important;
+}
+.theme-crimson-operator .np-ambient__blob--3 {
+  background: radial-gradient(circle, hsla(0, 60%, 40%, 0.12), transparent 70%) !important;
+}
+
+.theme-midnight-purple .np-ambient__blob--1 {
+  background: radial-gradient(circle, hsla(280, 75%, 55%, 0.20), transparent 70%) !important;
+}
+.theme-midnight-purple .np-ambient__blob--2 {
+  background: radial-gradient(circle, hsla(260, 70%, 50%, 0.16), transparent 70%) !important;
+}
+.theme-midnight-purple .np-ambient__blob--3 {
+  background: radial-gradient(circle, hsla(45, 80%, 50%, 0.10), transparent 70%) !important;
+}
+
+.theme-matrix-green .np-ambient__blob--1 {
+  background: radial-gradient(circle, hsla(120, 80%, 50%, 0.16), transparent 70%) !important;
+}
+.theme-matrix-green .np-ambient__blob--2 {
+  background: radial-gradient(circle, hsla(140, 60%, 45%, 0.12), transparent 70%) !important;
+}
+.theme-matrix-green .np-ambient__blob--3 {
+  background: radial-gradient(circle, hsla(100, 70%, 40%, 0.10), transparent 70%) !important;
+}
+
+/* ── Reduced motion global ──────────────────────────────── */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ── Buy Me a Coffee Button ─────────────────────────────── */
+.np-bmc-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 18px 10px 14px;
+  background: linear-gradient(135deg, hsl(330, 80%, 60%), hsl(330, 90%, 50%));
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 20px hsla(330, 80%, 60%, 0.35), 0 2px 8px hsla(0, 0%, 0%, 0.2);
+  transition: all var(--transition-base);
+  animation: bmcFloat 3s ease-in-out infinite;
+}
+
+.np-bmc-float:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 30px hsla(330, 80%, 60%, 0.5), 0 4px 12px hsla(0, 0%, 0%, 0.3);
+  text-decoration: none;
+  color: #fff;
+}
+
+.np-bmc-float__icon {
+  font-size: 1.2rem;
+}
+
+@keyframes bmcFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.np-bmc-float:hover {
+  animation: none;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.np-footer {
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-glass);
+}
+
+.np-footer__inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.np-footer__donate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: linear-gradient(135deg, hsl(38, 92%, 55%), hsl(28, 95%, 50%));
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-base);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 20px hsla(38, 92%, 55%, 0.3);
+}
+
+.np-footer__donate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px hsla(38, 92%, 55%, 0.5);
+  text-decoration: none;
+  color: #fff;
+}
+
+.np-footer__links {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.np-footer__link {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.np-footer__link:hover {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.np-footer__copy {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.np-footer__tagline {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+/* ── Settings Button in Header ──────────────────────────── */
+.np-header__settings-btn {
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.np-header__settings-btn:hover {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+}
