@@ -28,7 +28,11 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # Use `npm install` rather than `npm ci`: Vite 8 (Rolldown) pulls in
+        # platform-specific optional native/WASM deps (@emnapi/*, @rolldown/*)
+        # that a Windows-generated lockfile can't fully contain, which breaks
+        # the strict `npm ci` on the Linux runner.
+        run: npm install --no-audit --no-fund
 
       - name: Build (base = /Nullpath/)
         run: npm run build
